@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Estado del agua</title>
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#f4f4f4;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }
+        .card{
+            background:white;
+            padding:20px 25px;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,0.15);
+            max-width:400px;
+            text-align:center;
+        }
+        input, button{
+            padding:8px;
+            margin:5px 0;
+            width:100%;
+        }
+        button{
+            cursor:pointer;
+        }
+        #resultado{
+            margin-top:10px;
+            font-weight:bold;
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h2>Gráfica de enfriamiento del agua</h2>
+    <p>Ingresa la temperatura en °C:</p>
+    <input type="number" id="celsius" placeholder="Temperatura en °C">
+    <button onclick="calcular()">Calcular</button>
+
+    <div id="resultado"></div>
+</div>
+
+<script>
+function calcular() {
+    const c = parseFloat(document.getElementById("celsius").value);
+    if (isNaN(c)) {
+        document.getElementById("resultado").textContent = "Por favor ingresa un número.";
+        return;
+    }
+
+    // Conversión a Fahrenheit
+    const f = (c * 9/5) + 32;
+
+    // Determinar estado según la gráfica
+    let estado;
+
+    if (c > 100) {
+        estado = "GAS (vapor de agua)";
+    } else if (c === 100) {
+        estado = "CONDENSACIÓN (entre gas y líquido)";
+    } else if (c < 100 && c > 0) {
+        estado = "LÍQUIDO";
+    } else if (c === 0) {
+        estado = "SOLIDIFICACIÓN (entre líquido y sólido)";
+    } else { // c < 0
+        estado = "SÓLIDO (hielo)";
+    }
+
+    document.getElementById("resultado").innerHTML =
+        `Temperatura: ${c.toFixed(1)} °C = ${f.toFixed(1)} °F<br>Estado del agua: <strong>${estado}</strong>`;
+}
+</script>
+</body>
+</html>
